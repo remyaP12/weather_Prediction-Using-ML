@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Weather Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="#home">Home</a>
+<!-- <a href="#current-weather">Current Weather</a> -->
+<a href="#prediction">Weather Prediction</a>
+<a href="#irrigation">Irrigation Details</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="home">
+<p><h2><i><b>This Weather Prediction project helps users check current weather conditions and forecast the next five hours for any selected location.
+It predicts temperature and humidity using stored weather dataset values and displays the results in both table and graph format.
+The system also provides irrigation guidance based on predicted climate conditions, helping improve smart farming decisions.
+This project is built using Flask, HTML, CSS, Python, and weather data analysis techniques.
+</b></li></h2></p>
+
+
+</section>
+<section id="prediction">
+<h2><b><i>Check the Weather in Your Area</i></b></h2>
+<div class="alert-box">
+    Weather data available only for 14/04/2026 <br>
+    Available places: Trivandrum, Kochi, Thrissur, Calicut, Kannur, Palakkad, Coimbatore, Madurai, Bangalore, Chennai.
+</div>
+<form action="/predict" method="post">
+<input type="text" name="place" placeholder="Enter Place Name" required>
+<button type="submit">Check</button>
+</form>
+
+<div class="result">
+{{ prediction_text }}
+</div>
+</section>
+
+<section id="prediction">
+<h2>Next 5 Hour Weather Prediction</h2>
+
+<table>
+<tr>
+<th>Hour</th>
+<th>Temperature (°C)</th>
+<th>Humidity (%)</th>
+</tr>
+
+{% for row in forecast_data %}
+<tr>
+<td>{{ row.hour }}</td>
+<td>{{ row.temp }}</td>
+<td>{{ row.humidity }}</td>
+</tr>
+{% endfor %}
+</table>
+<!-- <h3>Predicted Graph</h3>
+<canvas id="weatherChart"></canvas>
+<h3>Predicted Temperature Graph</h3>
+<canvas id="tempChart"></canvas>
+
+<h3>Predicted Humidity Graph</h3>
+<canvas id="humidityChart"></canvas> -->
+<br>
+<br>
+<br><br><br>
+<h3><b>Predicted Graph</b></h3>
+<h4>Predicted Temperature Graph</h4>
+<canvas id="tempChart"></canvas>
+
+<h4>Predicted Humidity Graph</h4>
+<canvas id="humidityChart"></canvas>
+
+</section>
+<br>
+<section id="irrigation">
+<h2><b>Irrigation Details</b></h2>
+<div class="irrigation-container">
+<br>
+    <!-- Image -->
+    <div class="irrigation-image">
+        <img src="/static/drip-system.jpg" alt="Drip Irrigation">
+    </div>
+
+    <!-- Text -->
+    <div class="irrigation-text">
+        <h3>Drip Irrigation</h3>
+        
+         <ul>
+            <li>
+                In the drip irrigation system, water is supplied drop by drop directly to the roots using pipes or hoses.
+        This methodcan also be useful in region where water availability is less.
+        </p>
+            </li>
+            <li>
+            This helps in reducing water wastage, evaporation, and weed growth while improving plant health and yield. Drip irrigation is especially useful in areas where water is scarce, as it uses water very efficiently compared to traditional irrigation methods. However, it requires proper installation and regular maintenance to prevent clogging of the emitters.
+            </li>
+        </ul>
+    </div>
+<br>
+   <!-- Image -->
+    <div class="irrigation-image">
+        <img src="/static/sprinkler-system.jpg" alt="Drip Irrigation">
+    </div>
+
+    <!-- Text -->
+    <div class="irrigation-text">
+        <h3>Sprinkler Irrigation</h3>
+
+        <ul>
+            <li>
+                 Sprinkler irrigation is a method of watering crops in which water is sprayed into the air and falls on plants like rainfall. It uses pipes, pumps, and rotating nozzles called sprinklers to distribute water evenly over the field. This system is suitable for many types of crops and uneven land surfaces.
+        </p>
+            </li>
+            <li>
+            It helps in saving water and ensures uniform distribution across the field, improving crop growth. Sprinkler irrigation is especially useful in sandy soils and areas with limited water supply. However, it can be affected by strong winds and requires proper maintenance of equipment.
+            </li>
+        </ul>
+    </div>
+
+
+
+</div>
+
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: aymer2025@gmail.com</p>
+    <p>Location: Kariavattom Campus, Trivandrum, Kerala, India</p>
+    <p>Phone: 9876543210</p>
+
+    <iframe 
+    src="https://www.google.com/maps?q=Trivandrum&output=embed"
+    width="100%" 
+    height="300" 
+    style="border:0;">
+</iframe>
+</section>
+    <footer>
+        <p>© 2026 Job Search Portal</p>
+    </footer>
+
+<script>
+const forecast = {{ forecast_data|tojson }};
+
+const labels = forecast.map(item => item.hour);
+const temps = forecast.map(item => item.temp);
+const hums = forecast.map(item => item.humidity);
+
+const tempCtx = document.getElementById('tempChart').getContext('2d');
+new Chart(tempCtx,{
+type:'line',
+data:{
+labels:labels,
+datasets:[
+{
+label:'Temperature',
+data:temps,
+borderColor:'red',
+fill:false
+}
+]
+}
+});
+
+const humCtx = document.getElementById('humidityChart').getContext('2d');
+new Chart(humCtx,{
+type:'line',
+data:{
+labels:labels,
+datasets:[
+{
+label:'Humidity',
+data:hums,
+borderColor:'blue',
+fill:false
+}
+]
+}
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+background: white;
+}
+
+header {
+background: #2fa2d8;
+padding: 15px;
+position: sticky;
+top: 0;
+}
+
+nav {
+display: flex;
+justify-content: center;
+gap: 25px;
+}
+
+nav a {
+color: white;
+text-decoration: none;
+font-weight: bold;
+}
+
+section {
+padding: 60px 20px;
+text-align: center;
+}
+
+input, button {
+padding: 10px;
+margin: 10px;
+font-size: 16px;
+}
+
+button {
+background: #0077b6;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+table {
+margin: auto;
+border-collapse: collapse;
+width: 70%;
+background: white;
+}
+
+table, th, td {
+border: 1px solid #999;
+padding: 10px;
+}
+
+.result {
+font-size: 20px;
+margin-top: 20px;
+}
+#home {
+    background-image: url("/static/weather.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    color: rgb(48, 11, 11);
+    text-align: center;
+    padding-top: 50px;
+}
+.alert-box {
+    display: inline-block;
+    background-color: #5dbd5a;
+    color: #3a3730;
+    padding: 12px 20px;
+    border: 1px solid #6ebe6c;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+#home {
+    background-image: url("/static/weather.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    color: rgb(37, 19, 19);
+    text-align: center;
+    padding-top: 200px;
+}
+.alert-box {
+    display: inline-block;
+    background-color: #4db852;
+    color: #25241f;
+    padding: 12px 20px;
+    border: 1px solid #24c731;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+/* Irrigation Section Styling */
+#irrigation {
+    background: linear-gradient(rgba(0, 80, 0, 0.7), rgba(0, 80, 0, 0.7)),
+                url("/static/grass-2.jpg");
+    background-size: cover;
+    color: white;
+}
+
+/* Layout */
+.irrigation-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* Image */
+.irrigation-image img {
+    width: 350px;
+    border-radius: 12px;
+}
+
+/* Text */
+.irrigation-text {
+    max-width: 500px;
+    text-align: left;
+}
+
+.irrigation-text h3 {
+    margin-bottom: 15px;
+}
+
+.irrigation-text p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.irrigation-text ul {
+    padding-left: 20px;
+}
+
+.irrigation-text li {
+    margin-bottom: 10px;
+}
+canvas {
+    width: 500px !important;
+    height: 250px !important;
+    margin: auto;
+    display: block;
+}
+h3 {
+    margin-bottom: 8px;
+    margin-top: 15px;
+}
+h4 {
+    margin-bottom: 8px;
+    margin-top: 15px;
+}
+#contact {
+    padding: 40px;
+    text-align: center;
+}
+
+#contact iframe {
+    border-radius: 10px;
+}
+
+
+
+
+
+
+footer {
+    text-align: center;
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+}
